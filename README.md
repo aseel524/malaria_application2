@@ -11,11 +11,11 @@ Key Features
 
 
 Tech Stack
-*Framework & Language : Flutter & dart.
-*Routing : go_route.
-*Local Storage : shared_preferences.
+* Framework & Language : Flutter & dart.
+* Routing : go_route.
+* Local Storage : shared_preferences.
 
 
 How to Run
-*Packages such as 'go_router' and 'shared_preferences' are already listed in 'pubspec.yaml', so you don't need to install them manually one by one.
+* Packages such as 'go_router' and 'shared_preferences' are already listed in 'pubspec.yaml', so you don't need to install them manually one by one.
 run : flutter pub get.
