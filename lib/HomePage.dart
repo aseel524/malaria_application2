@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'Pics&Texts.dart';
 
 class Homepage extends StatefulWidget{
-  const Homepage();
+  const Homepage({super.key});
   @override
   State<Homepage> createState() {
     return HomepageState();
@@ -11,24 +11,19 @@ class Homepage extends StatefulWidget{
 }
 
 class HomepageState extends State<Homepage>{
+  double buttonScale1 = 1;
+  double buttonScale2= 1;
+  double buttonScale3 = 1;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 40,
-        title: Text("Malaria Check",
-          style: TextStyle(
-            color: Color(0xFFF8C0CE),
-            fontStyle: FontStyle.italic,
-            fontWeight: FontWeight.bold,
-          ),
-        ), centerTitle: true,
-        backgroundColor: Color(0xFF590319),
-      ),
+        appBar: AppBar(
+          title: Text("Malaria Check"),
+        ),
         body:SizedBox.expand(
             child:Stack(
                 children: [
-                  Positioned.fill(child: Image.asset(malariaCheckBackground,
+                  Positioned.fill(child: Image.asset(homePageBG,
                       fit:BoxFit.fill),),
                   Positioned(top:40,left: 150,
                       child: Text('Malaria Check',
@@ -36,13 +31,14 @@ class HomepageState extends State<Homepage>{
                       )),
                   Positioned(top:80,left: 150,
                       child: Text('Detect . Learn . Prevent',
-                      style: TextStyle(fontStyle:FontStyle.italic,color: Color(0xFFB81B42),fontSize: 17),
+                      style: TextStyle(fontStyle:FontStyle.italic,color: Color(
+                          0xFF420514),fontSize: 17),
                       )),
-                  Positioned(top:160,left: 80,
+                  Positioned(top:170,left: 80,
                       child: Text('Welcome to Malaria Check!',
                       style: TextStyle(fontWeight:FontWeight.bold,color: Color(0xFF590319),fontSize: 40),
                       )),
-                  Positioned(top:220,left: 80,
+                  Positioned(top:230,left: 80,
                       child: Text('Your smart companion for malaria detection,\n education, and prevention.',
                       style: TextStyle(color: Color(0xff000000),fontSize: 21),
                       )),
@@ -72,17 +68,25 @@ class HomepageState extends State<Homepage>{
                             Text("Upload a blood photo\nfor malaria detection",style:TextStyle(fontSize: 20))
                           ],),
                           SizedBox(width: 50,),
-                          ElevatedButton.icon(
-                              onPressed:(){
-                                context.go('/home/MalariaCheck');
-                           },
-                              label:Icon(Icons.login,size: 50,),style: ElevatedButton.styleFrom(
-                              backgroundColor:Color(0xFF590319),
-                              foregroundColor: Color(0xFFE8C6CD),
-                              padding: EdgeInsets.all(25),
-                              shape: CircleBorder()),
-                              
-                          )
+                          MouseRegion(
+                              onEnter:(_) => setState(()=>buttonScale1 = 1.1),
+                              onExit:(_) => setState(()=>buttonScale1 = 1.0),
+                              child:AnimatedScale(
+                                scale: buttonScale1,
+                                duration: Duration(milliseconds: 200),
+                                child:ElevatedButton.icon(
+                                  onPressed:(){
+                                    context.go('/home/MalariaCheck');
+                                  },
+                                  label:Icon(Icons.login,size: 50,),style: ElevatedButton.styleFrom(
+                                    backgroundColor:Color(0xFF590319),
+                                    foregroundColor: Color(0xFFE8C6CD),
+                                    padding: EdgeInsets.all(25),
+                                    shape: CircleBorder()),
+
+                                )
+                              )
+                              )
                       ],),
                     ),
                     const SizedBox(width: 100),
@@ -111,7 +115,13 @@ class HomepageState extends State<Homepage>{
                               Text("Explore the life cycle,\nsymptoms and more",style:TextStyle(fontSize: 20))
                             ],),
                           SizedBox(width: 40,),
-                          ElevatedButton.icon(
+                          MouseRegion(
+                            onEnter:(_) => setState(()=>buttonScale2 = 1.1),
+                            onExit:(_) => setState(()=>buttonScale2 = 1.0),
+                            child:AnimatedScale(
+                              scale: buttonScale2,
+                              duration: Duration(milliseconds: 200),
+                              child:ElevatedButton.icon(
                             onPressed:(){
                               context.go('/home/info');
                             },
@@ -121,7 +131,7 @@ class HomepageState extends State<Homepage>{
                               padding: EdgeInsets.all(25),
                               shape: CircleBorder()),
 
-                          )
+                              )))
                         ],),
 
                     ),const SizedBox(width: 100),
@@ -144,13 +154,19 @@ class HomepageState extends State<Homepage>{
                               SizedBox(width: 25,),
                               Column(crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  SizedBox(height: 15),
-                                  Text("Login",style:TextStyle(fontWeight: FontWeight.bold,fontSize: 23),),
+                                  SizedBox(height: 25),
+                                  Text("Log out",style:TextStyle(fontWeight: FontWeight.bold,fontSize: 23),),
                                   SizedBox(height: 10),
-                                  Text("Access your account\nand more features",style:TextStyle(fontSize: 20))
+                                  Text("Log out of your account",style:TextStyle(fontSize: 20))
                                 ],),
-                              SizedBox(width: 55,),
-                              ElevatedButton.icon(
+                              SizedBox(width: 35,),
+                              MouseRegion(
+                                onEnter:(_) => setState(()=>buttonScale3 = 1.1),
+                                onExit:(_) => setState(()=>buttonScale3 = 1.0),
+                                child:AnimatedScale(
+                                  scale: buttonScale3,
+                                  duration: Duration(milliseconds: 200),
+                                  child:ElevatedButton.icon(
                                 onPressed:(){
                                   context.go('/');
                                 },
@@ -160,7 +176,7 @@ class HomepageState extends State<Homepage>{
                                   padding: EdgeInsets.all(25),
                                   shape: CircleBorder()),
 
-                              )
+                                  )) )
                             ],),
 
                     )

@@ -4,21 +4,21 @@ import 'package:go_router/go_router.dart';
 
 
 
-class Malariainfopage extends StatelessWidget{
-  const Malariainfopage();
+class Malariainfopage extends StatefulWidget{
+  const Malariainfopage({super.key});
+
+  @override
+  State<Malariainfopage> createState() {
+    return MalariainfopageState();
+  }
+}
+class MalariainfopageState extends State<Malariainfopage>{
+  double buttonScale = 1;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Color(0xFFE8C6CD),
         appBar: AppBar(
-          title: Text("Anopheles Mosquitoes & Malaria Life Cycle",
-            style: TextStyle(
-              color: Color(0xFFF6C1D0),
-              fontStyle: FontStyle.italic,
-              fontWeight: FontWeight.bold,
-            ),
-          ), centerTitle: true,
-          backgroundColor:const Color(0xFF6C011F),
+          title: Text("Anopheles Mosquitoes & Malaria Life Cycle",),
         ),
         body: SingleChildScrollView(
             padding: const EdgeInsets.all(15),
@@ -96,16 +96,22 @@ class Malariainfopage extends StatelessWidget{
                         ),
 
                         SizedBox(height: 150),
-                        ElevatedButton.icon(
-                          onPressed:(){
-                            context.go('/home');
-                          },icon: Icon(Icons.home,),style: ElevatedButton.styleFrom(
-                          backgroundColor:Color(0xFF590319),
-                          foregroundColor: Color(0xFFE8C6CD),),
-                          label:Text('Back to HomePage')
-                          
+                        MouseRegion(
+                          onEnter:(_) => setState(()=>buttonScale = 1.1),
+                          onExit:(_) => setState(()=>buttonScale = 1.0),
+                          child:AnimatedScale(
+                            scale: buttonScale,
+                            duration: Duration(milliseconds: 200),
+                            child:ElevatedButton.icon(
+                              onPressed:(){
+                                context.go('/home');
+                              },icon: Icon(Icons.home,),style: ElevatedButton.styleFrom(
+                              backgroundColor:Color(0xFF590319),
+                              foregroundColor: Color(0xFFE8C6CD),),
+                              label:Text('Back to HomePage')
 
-                        )
+
+                            )))
 
                       ],
                     ),

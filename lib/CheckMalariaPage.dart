@@ -9,7 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 
 class CheckMalaria extends StatefulWidget {
-  const CheckMalaria();
+  const CheckMalaria({super.key});
   @override
   State<CheckMalaria> createState() {
     return CheckMalariaState();
@@ -22,15 +22,18 @@ class CheckMalariaState extends State<CheckMalaria> {
   final ImagePicker _picker = ImagePicker();
   bool _isAnalyzing = false;
   String _analysisResult = '';
+  double buttonScale1 = 1;
+  double buttonScale2= 1;
+  double buttonScale3 = 1;
 
-  @override
-  void initState(){
-    super.initState();
-  }
+  Future<void> _onRefresh() async{
+    await Future.delayed(const Duration(milliseconds: 500));
+    if(!mounted) return;
+    setState(() {
+      _analysisResult = '';
+      _selectedImage = null;
+    });
 
-  @override
-  void dispose(){
-    super.dispose();
   }
 
   Future<void> _uploading() async {
@@ -70,7 +73,7 @@ class CheckMalariaState extends State<CheckMalaria> {
         setState(() {
           _isAnalyzing = false;
           _statusMessage = 'Analyzing Completed';
-          _analysisResult ='${data['prediction']} (${data['confidence']})';
+          _analysisResult ='${data['prediction']} ';
           print(_analysisResult);
         });
       }else{
@@ -89,105 +92,123 @@ class CheckMalariaState extends State<CheckMalaria> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFE8C6CD),
       appBar: AppBar(
-        title: Text("Malaria Check",
-          style: TextStyle(
-            fontStyle: FontStyle.italic,
-            fontWeight: FontWeight.bold,
-          ),
-        ), centerTitle: true,
-        backgroundColor: Color(0xFF800020),
+        title: Text("Malaria Check"),
       ),
-      body:SingleChildScrollView(child:  Center(child:Column(children: [
-        SizedBox(height: 200),
-        Container(
-            width: 450,
-            height: 500,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Color(0xFFE8C6CD),
-              borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: Color(0xFF800020)),),
-            child: Column(
-              children: [
-                Container(
-                    width: 450,
-                    height: 250,
-                    decoration: BoxDecoration(
-                      color: Color(0xFFE8C6CD),
-                      borderRadius: BorderRadius.circular(30),
-                      border: Border.all(color: Color(0xFF800020)),
-                    ),
-                    child: _selectedImage != null ?
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(30),
-                      child: Image.file(
-                        _selectedImage!,
-                        fit: BoxFit.cover,),
-                    )
-                        : const Center(
-                      child: Icon(Icons.image_outlined, size: 70,
-                        color: Color(0xFF800020),),
-                    )
-
-                ),
-                SizedBox(height: 50),
-                Row(mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      ElevatedButton.icon(
-                          onPressed: _isUploading ? null : _uploading,
-                          label: const Text("Upload Photo"),
-                          icon: const Icon(Icons.upload_outlined),
-                          style: ElevatedButton.styleFrom(
-                            foregroundColor: Color(0xFF6C011F),
-                            backgroundColor: Color(0xE2ED93A9),
-                            iconColor: Color(0xFF6C011F),
-                          )
-                      ),
-                      const SizedBox(width: 30),
-                      ElevatedButton.icon(
-                          onPressed: (_selectedImage == null ||_isUploading||_isAnalyzing)?null:_analyzing,
-                          label: const Text("Analysis"),
-                          icon: const Icon(Icons.analytics_outlined),
-                          style: ElevatedButton.styleFrom(
-                            foregroundColor: Color(0xFF6C011F),
-                            backgroundColor: Color(0xE2ED93A9),
-                            iconColor: Color(0xFF6C011F),
-                          )
-                      ),
-                    ]
-                ),
-                const SizedBox(height: 15),
-                if(_statusMessage.isNotEmpty) Text(_statusMessage),
-                const SizedBox(height: 15),
-                if(_analysisResult.isNotEmpty)
+      body:RefreshIndicator(onRefresh: _onRefresh,
+        backgroundColor: Color(0xFF590319),
+        color: Color(0xFFF8C0CE),
+        child:SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child:Center(
+            child:Column(
+                children: [
+                  SizedBox(height: 200),
                   Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: _analysisResult.contains('Parasitized')?Colors.red:Colors.green,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(_analysisResult),
-                  )
+                      width: 450,
+                      height: 500,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Color(0xFFE8C6CD),
+                        borderRadius: BorderRadius.circular(30),
+                        border: Border.all(color: Color(0xFF800020)),),
+                      child: Column(
+                        children: [
+                          Container(
+                              width: 450,
+                              height: 250,
+                              decoration: BoxDecoration(
+                                color: Color(0xFFE8C6CD),
+                                borderRadius: BorderRadius.circular(30),
+                                border: Border.all(color: Color(0xFF800020)),
+                              ),
+                              child: _selectedImage != null ?
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(30),
+                                child: Image.file(
+                                  _selectedImage!,
+                                  fit: BoxFit.cover,),
+                              )
+                                  : const Center(
+                                child: Icon(Icons.image_outlined, size: 70,
+                                  color: Color(0xFF800020),),
+                              )
 
-              ],
+                          ),
+                          SizedBox(height: 50),
+                          Row(mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                MouseRegion(
+                                    onEnter:(_) => setState(()=>buttonScale1 = 1.1),
+                                    onExit:(_) => setState(()=>buttonScale1 = 1.0),
+                                    child:AnimatedScale(
+                                        scale: buttonScale1,
+                                        duration: Duration(milliseconds: 200),
+                                        child:ElevatedButton.icon(
+                                    onPressed: _isUploading ? null : _uploading,
+                                    label: const Text("Upload Photo"),
+                                    icon: const Icon(Icons.upload_outlined),
+                                    style: ElevatedButton.styleFrom(
+                                      foregroundColor: Color(0xFF6C011F),
+                                      backgroundColor: Color(0xE2ED93A9),
+                                      iconColor: Color(0xFF6C011F),
+                                    )) )
+                                ),
+                                const SizedBox(width: 30),
+                                MouseRegion(
+                                    onEnter:(_) => setState(()=>buttonScale2 = 1.1),
+                                    onExit:(_) => setState(()=>buttonScale2 = 1.0),
+                                    child:AnimatedScale(
+                                        scale: buttonScale2,
+                                        duration: Duration(milliseconds: 200),
+                                        child:ElevatedButton.icon(
+                                    onPressed: (_selectedImage == null ||_isUploading||_isAnalyzing)?null:_analyzing,
+                                    label: const Text("Analysis"),
+                                    icon: const Icon(Icons.analytics_outlined),
+                                    style: ElevatedButton.styleFrom(
+                                      foregroundColor: Color(0xFF6C011F),
+                                      backgroundColor: Color(0xE2ED93A9),
+                                      iconColor: Color(0xFF6C011F),
+                                    )))
+                                ),
+                              ]
+                          ),
+                          const SizedBox(height: 15),
+                          if(_statusMessage.isNotEmpty) Text(_statusMessage),
+                          const SizedBox(height: 15),
+                          if(_analysisResult.isNotEmpty)
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: _analysisResult.contains('Parasitized')?Colors.red:Colors.green,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(_analysisResult),
+                            )
 
-            )
+                        ],
 
-        ), SizedBox(height: 150),
-          ElevatedButton.icon(
-              onPressed:(){
-                context.go('/home');
-              },icon: Icon(Icons.home,),style: ElevatedButton.styleFrom(
-            backgroundColor:Color(0xFF590319),
-            foregroundColor: Color(0xFFE8C6CD),),
-              label:Text('Back to HomePage')
+                      )
+
+                  ), SizedBox(height: 150),
+                  MouseRegion(
+                      onEnter:(_) => setState(()=>buttonScale3 = 1.1),
+                      onExit:(_) => setState(()=>buttonScale3 = 1.0),
+                      child:AnimatedScale(
+                          scale: buttonScale3,
+                          duration: Duration(milliseconds: 200),
+                          child:ElevatedButton.icon(
+                        onPressed:(){
+                          context.go('/home');
+                        },icon: Icon(Icons.home,),style: ElevatedButton.styleFrom(
+                      backgroundColor:Color(0xFF590319),
+                      foregroundColor: Color(0xFFE8C6CD),),
+                        label:Text('Back to HomePage')
 
 
-          )
+                          )) )
 
-        ])),
-      ) );
-    }
-  }
+                  ])),
+                ) ));
+              }
+            }
