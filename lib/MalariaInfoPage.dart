@@ -24,8 +24,12 @@ class MalariainfopageState extends State<Malariainfopage>{
             padding: const EdgeInsets.all(15),
             scrollDirection: Axis.vertical,
             physics: const BouncingScrollPhysics(),
-            child: SizedBox(
+            child: SingleChildScrollView(
+                padding: const EdgeInsets.all(15),
+                scrollDirection: Axis.horizontal,
+                child:SizedBox(
               height: 1500,
+              width: 1850,
               child: Stack(
                 children: [
                   Positioned(
@@ -74,6 +78,12 @@ class MalariainfopageState extends State<Malariainfopage>{
                           height: 400,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(30),
+                            boxShadow:[
+                            BoxShadow(color: Colors.black87,
+                            blurRadius: 12,
+                            spreadRadius: 1,
+                            offset: const Offset(0, 6),
+                          ),]
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(20),
@@ -87,6 +97,12 @@ class MalariainfopageState extends State<Malariainfopage>{
                           height: 350,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(30),
+                              boxShadow:[
+                                BoxShadow(color: Colors.black87,
+                                  blurRadius: 12,
+                                  spreadRadius: 1,
+                                  offset: const Offset(0, 6),
+                                ),]
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(20),
@@ -118,7 +134,7 @@ class MalariainfopageState extends State<Malariainfopage>{
                   )
                 ],
               ),
-            )
+            )     )
 
         )
     );
